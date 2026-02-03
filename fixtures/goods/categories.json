@@ -1,0 +1,58 @@
+[
+    {
+        "model": "goods.categories",
+        "pk": 4,
+        "fields": {
+            "name": "123123123 123123123123123123",
+            "slug": "all"
+        }
+    },
+    {
+        "model": "goods.categories",
+        "pk": 5,
+        "fields": {
+            "name": "1233",
+            "slug": "dvigatel"
+        }
+    },
+    {
+        "model": "goods.categories",
+        "pk": 6,
+        "fields": {
+            "name": "123",
+            "slug": "elektrika"
+        }
+    },
+    {
+        "model": "goods.categories",
+        "pk": 7,
+        "fields": {
+            "name": "123123123123123123123123 123123123123123123123123",
+            "slug": "kuzovnye-zapchasti"
+        }
+    },
+    {
+        "model": "goods.categories",
+        "pk": 8,
+        "fields": {
+            "name": "123123123123123123123",
+            "slug": "filtry"
+        }
+    },
+    {
+        "model": "goods.categories",
+        "pk": 9,
+        "fields": {
+            "name": "123123123123123123123 123123",
+            "slug": "sistema-ohlazhdeniya"
+        }
+    },
+    {
+        "model": "goods.categories",
+        "pk": 10,
+        "fields": {
+            "name": "123123123123123123123 123",
+            "slug": "sistema-scepleniya"
+        }
+    }
+]

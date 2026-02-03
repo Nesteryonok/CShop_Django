@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5">
+    <h1 class="text-center mb-4">Ваша корзина</h1>
+    
+    {% if carts %}
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Товар</th>
+                    <th>Цена</th>
+                    <th>Количество</th>
+                    <th>Итого</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for cart in carts %}
+                    <tr>
+                        <td>{{ cart.product.name }}</td>
+                        <td>{{ cart.product.sell_price }} ₽</td>
+                        <td>
+                            <a href="{% url 'cart:cart_change' cart.product.id %}" class="btn btn-sm btn-outline-secondary">-</a>
+                            {{ cart.quantity }}
+                            <a href="{% url 'cart:cart_add' cart.product.id %}" class="btn btn-sm btn-outline-secondary">+</a>
+                        </td>
+                        <td>{{ cart.products_price }} ₽</td>
+                        <td>
+                            <a href="{% url 'cart:cart_remove' cart.product.id %}" class="btn btn-sm btn-danger">
+                                <i class="fas fa-trash"></i>
+                            </a>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        
+        <div class="text-end">
+            <h3 class="mb-4">Итого: {{ total_price }} ₽</h3>
+            <!-- Кнопка для открытия модального окна -->
+            <button type="button" class="btn btn-success btn-lg" data-bs-toggle="modal" data-bs-target="#orderModal">
+                <i class="fas fa-shopping-cart me-2"></i>Оформить заказ
+            </button>
+        </div>
+    {% else %}
+        <div class="alert alert-info">
+            Ваша корзина пуста. <a href="{% url 'catalog:index' 'all' %}" class="alert-link">Перейти в каталог</a>
+        </div>
+    {% endif %}
+</div>
+
+<!-- Модальное окно для оформления заказа -->
+<div class="modal fade" id="orderModal" tabindex="-1" aria-labelledby="orderModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="orderModalLabel">Оформление заказа</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+            </div>
+            <div class="modal-body">
+                <form id="orderForm">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="firstName" class="form-label">Имя</label>
+                        <input type="text" class="form-control" id="firstName" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="lastName" class="form-label">Фамилия</label>
+                        <input type="text" class="form-control" id="lastName" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email</label>
+                        <input type="email" class="form-control" id="email" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="address" class="form-label">Адрес доставки</label>
+                        <textarea class="form-control" id="address" rows="3" required></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button>
+                <button type="button" class="btn btn-success" id="submitOrderBtn">Подтвердить заказ</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        document.getElementById('submitOrderBtn').addEventListener('click', function() {
+            // Собираем данные из формы
+            const orderData = {
+                firstName: document.getElementById('firstName').value.trim(),
+                lastName: document.getElementById('lastName').value.trim(),
+                email: document.getElementById('email').value.trim(),
+                address: document.getElementById('address').value.trim()
+            };
+            
+            // Валидация на стороне клиента
+            if (!orderData.firstName || !orderData.lastName || !orderData.email || !orderData.address) {
+                alert('Пожалуйста, заполните все поля!');
+                return;
+            }
+            
+            // Показываем сообщение о загрузке
+            const submitBtn = this;
+            const originalText = submitBtn.innerHTML;
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Отправка...';
+            
+            // Отправляем данные на сервер
+            fetch('{% url "user:create_order" %}', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value
+                },
+                body: JSON.stringify(orderData)
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === 'success') {
+                    // Закрываем модальное окно
+                    const modal = bootstrap.Modal.getInstance(document.getElementById('orderModal'));
+                    modal.hide();
+                    
+                    // Показываем сообщение об успехе
+                    alert(data.message);
+                    
+                    // Перезагружаем страницу для обновления корзины
+                    window.location.reload();
+                } else {
+                    alert('Ошибка: ' + data.message);
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = originalText;
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Произошла ошибка при отправке заказа!');
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalText;
+            });
+        });
+    });
+</script>
+{% endblock content %}

@@ -1,0 +1,226 @@
+[
+    {
+        "model": "goods.products",
+        "pk": 1,
+        "fields": {
+            "name": "1234",
+            "slug": "karbyurator",
+            "description": "123",
+            "image": "goods_images/carburetor.jpg",
+            "price": "8000.00",
+            "discount": "3.00",
+            "quantity": 10,
+            "category": 5
+        }
+    },
+    {
+        "model": "goods.products",
+        "pk": 2,
+        "fields": {
+            "name": "123",
+            "slug": "kolenval",
+            "description": "123",
+            "image": "goods_images/crankshaft.jpg",
+            "price": "3500.00",
+            "discount": "0.00",
+            "quantity": 5,
+            "category": 5
+        }
+    },
+    {
+        "model": "goods.products",
+        "pk": 3,
+        "fields": {
+            "name": "1235",
+            "slug": "porshen",
+            "description": "123",
+            "image": "goods_images/piston.jpg",
+            "price": "1500.00",
+            "discount": "5.00",
+            "quantity": 15,
+            "category": 5
+        }
+    },
+    {
+        "model": "goods.products",
+        "pk": 4,
+        "fields": {
+            "name": "1236",
+            "slug": "podshipniki",
+            "description": "123",
+            "image": "goods_images/bearing.jpg",
+            "price": "1000.00",
+            "discount": "10.00",
+            "quantity": 50,
+            "category": 4
+        }
+    },
+    {
+        "model": "goods.products",
+        "pk": 5,
+        "fields": {
+            "name": "123 123",
+            "slug": "korzina-scepleniya",
+            "description": "123 123",
+            "image": "goods_images/clutch_basket.jpg",
+            "price": "3100.00",
+            "discount": "0.00",
+            "quantity": 6,
+            "category": 10
+        }
+    },
+    {
+        "model": "goods.products",
+        "pk": 6,
+        "fields": {
+            "name": "1237",
+            "slug": "dvigatel",
+            "description": " 123   2106  1.6",
+            "image": "goods_images/engine.jpg",
+            "price": "25000.00",
+            "discount": "0.00",
+            "quantity": 2,
+            "category": 5
+        }
+    },
+    {
+        "model": "goods.products",
+        "pk": 7,
+        "fields": {
+            "name": "123 123 2109 (123)",
+            "slug": "vozdushnyj-filtr-2109-inzhektor",
+            "description": "123 123 2109 (123)\r\n123",
+            "image": "goods_images/filter.jpg",
+            "price": "350.00",
+            "discount": "0.00",
+            "quantity": 15,
+            "category": 8
+        }
+    },
+    {
+        "model": "goods.products",
+        "pk": 8,
+        "fields": {
+            "name": "123 123 2109 (1253)",
+            "slug": "vozdushnyj-filtr-2109-karbyurator",
+            "description": "123 123 2109 (123)\r\n123",
+            "image": "goods_images/filter_1.jpg",
+            "price": "350.00",
+            "discount": "0.00",
+            "quantity": 25,
+            "category": 8
+        }
+    },
+    {
+        "model": "goods.products",
+        "pk": 9,
+        "fields": {
+            "name": "123 123 21099",
+            "slug": "maslyanyj-filtr-21099",
+            "description": "123 123\r\n123",
+            "image": "goods_images/oil_filter.jpg",
+            "price": "600.00",
+            "discount": "0.00",
+            "quantity": 15,
+            "category": 8
+        }
+    },
+    {
+        "model": "goods.products",
+        "pk": 10,
+        "fields": {
+            "name": "123 123 Bosch",
+            "slug": "maslyanyj-filtr",
+            "description": "123 123 Bosch",
+            "image": "goods_images/oil_filter_bosch.jpg",
+            "price": "750.00",
+            "discount": "0.00",
+            "quantity": 12,
+            "category": 8
+        }
+    },
+    {
+        "model": "goods.products",
+        "pk": 11,
+        "fields": {
+            "name": "123123  123 2109",
+            "slug": "podpanelnyj-zhgut-provodov-2109",
+            "description": "",
+            "image": "goods_images/provoda.jpg",
+            "price": "5000.00",
+            "discount": "0.00",
+            "quantity": 2,
+            "category": 6
+        }
+    },
+    {
+        "model": "goods.products",
+        "pk": 12,
+        "fields": {
+            "name": " 2114",
+            "slug": "dveri-2114",
+            "description": "",
+            "image": "goods_images/dveri.jpg",
+            "price": "8000.00",
+            "discount": "10.00",
+            "quantity": 1,
+            "category": 7
+        }
+    },
+    {
+        "model": "goods.products",
+        "pk": 13,
+        "fields": {
+            "name": "123 2114",
+            "slug": "krylya-2114",
+            "description": "",
+            "image": "goods_images/krilia.jpg",
+            "price": "6000.00",
+            "discount": "0.00",
+            "quantity": 1,
+            "category": 7
+        }
+    },
+    {
+        "model": "goods.products",
+        "pk": 14,
+        "fields": {
+            "name": "123 123 123 123",
+            "slug": "komplekt-patrubkov-sistemy-ohlazhdeniya",
+            "description": "",
+            "image": "goods_images/patrubrki.jpg",
+            "price": "3000.00",
+            "discount": "15.00",
+            "quantity": 6,
+            "category": 9
+        }
+    },
+    {
+        "model": "goods.products",
+        "pk": 15,
+        "fields": {
+            "name": "123 2109",
+            "slug": "radiator-2109",
+            "description": "",
+            "image": "goods_images/radiator.jpg",
+            "price": "2100.00",
+            "discount": "0.00",
+            "quantity": 6,
+            "category": 9
+        }
+    },
+    {
+        "model": "goods.products",
+        "pk": 16,
+        "fields": {
+            "name": "9",
+            "slug": "kaban",
+            "description": "",
+            "image": "",
+            "price": "1200.00",
+            "discount": "0.00",
+            "quantity": 2,
+            "category": 9
+        }
+    }
+]

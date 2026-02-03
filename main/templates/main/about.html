@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block css %}
+    <link rel="stylesheet" href="{% static "deps/css/my_footer_css.css" %}">
+{% endblock css %}
+
+{% block content %}
+    <div class="bg-white custom-shadow rounded-4">
+        <h2 class="m-3"><strong>{{ content }}</strong></h2>
+        <p class="m-3"> {{ text_on_page }}</p>
+    </div>  
+{% endblock content %}
+
+{% block footer %}
+    <footer class="py-4 bg-dark">
+        <div class="container">
+            <p class="m-0 text-center text-white">Copyright &copy; Васитенков Александр</p>
+        </div>
+    </footer>
+{% endblock footer %}

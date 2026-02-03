@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+{% load static %}
+{% load goods_tags %}
+
+{% block content %}
+<div class="container mt-4">
+    <!-- Заголовок -->
+    <h1 class="text-center mb-4">
+        {% if request.GET.q %}
+            Результаты поиска: "{{ request.GET.q }}"
+        {% elif slug_url == 'all' %}
+            Все товары
+        {% else %}
+            {{ title }}
+        {% endif %}
+    </h1>
+
+    {% if not goods %}
+        <div class="alert alert-info text-center py-4">
+            <h4>По запросу ничего не найдено</h4>
+            <p class="mb-0">Попробуйте изменить параметры поиска</p>
+        </div>
+    {% endif %}
+
+    <!-- Товары -->
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+        {% for product in goods %}
+        <div class="col">
+            <div class="card h-100 border-primary rounded custom-shadow">
+                <!-- Изображение с фиксированной высотой -->
+                <div style="height: 200px; overflow: hidden; display: flex; align-items: center; justify-content: center;">
+                    {% if product.image %}
+                        <img src="{{ product.image.url }}" class="card-img-top" alt="{{ product.name }}" 
+                             style="width: 100%; height: 100%; object-fit: contain;">
+                    {% else %}
+                        <img src="{% static 'deps/images/Not found image.png' %}" class="card-img-top" alt="Нет изображения" 
+                             style="width: 100%; height: 100%; object-fit: contain;">
+                    {% endif %}
+                </div>
+                
+                <div class="card-body d-flex flex-column">
+                    <a href="{% url 'catalog:product' product.slug %}" class="text-decoration-none text-dark">
+                        <h5 class="card-title text-center mb-3">
+                            {% autoescape off %}
+                                {% if product.headline %}
+                                    {{ product.headline }}
+                                {% else %}
+                                    {{ product.name }}
+                                {% endif %} 
+                            {% endautoescape %}
+                        </h5>
+                    </a>
+                    
+                    <p class="card-text text-muted text-center mb-3">
+                        {% autoescape off %}
+                            {% if product.bodyline %}
+                                {{ product.bodyline|truncatechars:100 }}
+                            {% else %}
+                                {{ product.description|truncatechars:35 }}
+                            {% endif %} 
+                        {% endautoescape %}
+                    </p>
+                    
+                    <p class="text-center text-muted mb-3">id: {{ product.display_id }}</p>
+                    
+                    <div class="mt-auto">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            {% if product.discount %}
+                                <span class="text-decoration-line-through text-muted">{{ product.price }} руб</span>
+                                <span class="h5 text-danger mb-0">{{ product.sell_price }} руб</span>
+                            {% else %}
+                                <span class="h5 mb-0">{{ product.price }} руб</span>
+                            {% endif %}
+                        </div>
+                        
+                        {% if product.discount %}
+                            <div class="text-center mb-3">
+                                <span class="badge bg-warning text-dark">Скидка {{ product.discount }}%</span>
+                            </div>
+                        {% endif %}
+                        
+                        <a href="{% url 'catalog:product' product.slug %}" class="btn btn-outline-primary w-100 mb-2">
+                            Подробнее
+                        </a>
+                        
+                        <form action="{% url 'cart:cart_add' product.id %}" method="POST">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-cart w-100">
+                                <i class="fas fa-cart-plus me-2"></i>Добавить в корзину
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Пагинация -->
+    {% if goods and goods.paginator.num_pages > 1 %}
+    <nav aria-label="Page navigation" class="mt-4">
+        <ul class="pagination justify-content-center">
+            <li class="page-item {% if not goods.has_previous %}disabled{% endif %}">
+                <a class="page-link" href="?{% change_params page=goods.previous_page_number %}">Назад</a>
+            </li>
+
+            {% for page in goods.paginator.page_range %}
+                {% if page >= goods.number|add:-2 and page <= goods.number|add:2 %}
+                    <li class="page-item {% if goods.number == page %}active{% endif %}">
+                        <a class="page-link" href="?{% change_params page=page %}">{{ page }}</a>
+                    </li>
+                {% endif %}
+            {% endfor %}
+
+            <li class="page-item {% if not goods.has_next %}disabled{% endif %}">
+                <a class="page-link" href="?{% change_params page=goods.next_page_number %}">Следующая</a>
+            </li>
+        </ul>
+    </nav>
+    {% endif %}
+</div>
+{% endblock content %}
+
+{% block footer %}
+    <footer class="py-4 bg-dark">
+        <div class="container">
+            <p class="m-0 text-center text-white">Copyright &copy; Васитенков Александр</p>
+        </div>
+    </footer>
+{% endblock footer %}
